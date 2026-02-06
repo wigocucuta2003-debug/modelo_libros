@@ -1,10 +1,14 @@
-from libro_modelo import libro_modelo
-from autor import autor
+from api_datos_autores import api_lista_autores
+from libros_modelo import libro_modelo
+from autores import autor_modelo
 
-obj_autor = autor()
-objecto_libro = libro_modelo("accion")
-dato_cntidad = input("ingrese la cantidad de hojas: ")
-objecto_libro.get_cantidad_hojas(dato_cntidad)
-cantidad_hojas = objecto_libro.mostrar_cantidad_hojas()
+obj_api = base_datos_libros()
+abj_autor1 = autor_modelo("nelson","14/06/2000")
+obj_autor2 = autor_modelo("pedro", "14/06/2000")
+obj_autor3 = autor_modelo("maria", "14/06/2000")
 
-objecto_libro.ver_inf_autor(obj_autor)   
+obj_api.agregar_autores(abj_autor1)
+obj_api.agregar_autores(obj_autor2)
+obj_api.agregar_autores(obj_autor3)
+
+obj_api.mostrar_informacion()
